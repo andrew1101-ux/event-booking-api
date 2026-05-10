@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "Event Booking System API",
+    "description": "CPE 114 Final Project – Event Booking System REST API. All endpoints organized by resource.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Venues",
+      "item": [
+        {
+          "name": "Get All Venues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/venues",
+            "description": "Returns a list of all venues in the database."
+          }
+        },
+        {
+          "name": "Get Venue by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/venues/1",
+            "description": "Returns a single venue by ID, including all events scheduled at that venue. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Create Venue",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/venues",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SM Mall of Asia Arena\",\n  \"address\": \"Seashell Lane, Mall of Asia Complex\",\n  \"city\": \"Pasay\",\n  \"capacity\": 20000,\n  \"contactEmail\": \"moa@smarenas.com\"\n}"
+            },
+            "description": "Creates a new venue. Requires name, address, city, and capacity. Returns 201 on success, 400 for missing or invalid fields."
+          }
+        },
+        {
+          "name": "Update Venue",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/venues/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacity\": 25000,\n  \"contactEmail\": \"updated@smarenas.com\"\n}"
+            },
+            "description": "Updates a venue by ID. Returns 404 if the venue is not found."
+          }
+        },
+        {
+          "name": "Delete Venue",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/venues/1",
+            "description": "Deletes a venue by ID. Returns 404 if not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events",
+            "description": "Returns all events with their associated venue name and city."
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/1",
+            "description": "Returns a single event with full venue details and list of confirmed attendees."
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tech Summit 2025\",\n  \"description\": \"Annual technology conference for developers.\",\n  \"category\": \"Conference\",\n  \"eventDate\": \"2025-08-15T09:00:00\",\n  \"ticketPrice\": 299.00,\n  \"maxSlots\": 100,\n  \"venueId\": 1\n}"
+            },
+            "description": "Creates a new event. Requires title, eventDate, maxSlots, and venueId. Returns 201 on success, 400 if maxSlots exceeds venue capacity, 404 if venueId does not exist."
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/events/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketPrice\": 349.00,\n  \"maxSlots\": 150\n}"
+            },
+            "description": "Updates an event by ID. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/1",
+            "description": "Deletes an event by ID. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Get Event Attendees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/1/attendees",
+            "description": "Lists all confirmed attendees for a specific event, along with confirmed count and remaining available slots. Returns 404 if event is not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendees",
+      "item": [
+        {
+          "name": "Get All Attendees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/attendees",
+            "description": "Returns a list of all registered attendees."
+          }
+        },
+        {
+          "name": "Get Attendee by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/attendees/1",
+            "description": "Returns a single attendee with the full list of events they are registered for (including registration status)."
+          }
+        },
+        {
+          "name": "Create Attendee",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/attendees",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Santos\",\n  \"email\": \"maria@email.com\",\n  \"phone\": \"09171234567\"\n}"
+            },
+            "description": "Registers a new attendee. Requires name and email. Returns 201 on success, 400 if email is already taken or invalid."
+          }
+        },
+        {
+          "name": "Update Attendee",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/attendees/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"09181234567\"\n}"
+            },
+            "description": "Updates an attendee's information by ID. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Delete Attendee",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/attendees/1",
+            "description": "Deletes an attendee by ID. Returns 404 if not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrations",
+      "item": [
+        {
+          "name": "Get All Registrations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/registrations",
+            "description": "Returns all registration records with attendee and event details."
+          }
+        },
+        {
+          "name": "Register for Event",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/attendees/1/register/2",
+            "description": "Registers attendee 1 for event 2. Checks slot availability and prevents duplicate confirmed registrations. Returns 201 on success, 400 if already registered or event is full, 404 if attendee or event not found."
+          }
+        },
+        {
+          "name": "Unregister from Event",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/attendees/1/unregister/2",
+            "description": "Cancels attendee 1's registration for event 2 by setting status to 'cancelled'. Returns 404 if no active registration is found."
+          }
+        }
+      ]
+    }
+  ]
+}
